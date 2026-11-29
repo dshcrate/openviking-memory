@@ -21,6 +21,10 @@
 
 上架 Qoder 市场走「发布中心」提交审核，需附自测报告（见 `TESTING.md`）。
 
+## 首次安装与连接
+
+第一次使用插件前，需要先准备 OpenViking 服务并安装、配置 `ov` CLI（服务地址 + API Key）；若希望 Agent 能主动检索与保存，再配置 `openviking` MCP（可选）。完整步骤（准备清单、CLI 安装、`ov config` / `ov health` 验证、MCP 配置、生效验证与排障）见 [docs/FIRST-INSTALL.md](docs/FIRST-INSTALL.md)。
+
 ## 配置（环境变量，均可选）
 
 | 变量 | 默认 | 说明 |
