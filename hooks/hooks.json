@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${QODER_PLUGIN_ROOT}/hooks/scripts/ov-sessionstart.sh\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${QODER_PLUGIN_ROOT}/hooks/scripts/ov-recall.sh\"",
+            "statusMessage": "OpenViking 召回中…",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

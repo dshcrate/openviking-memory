@@ -1,0 +1,41 @@
+# 自测报告（0.2.0）
+
+测试环境：macOS / Qoder 桌面版（CN）/ `ov` CLI 0.5.3 / OpenViking 服务 0.5.6；测试日期 2026-11-29。
+
+## 静态检查
+
+| 项 | 方法 | 结果 |
+|---|---|---|
+| 插件清单 | `JSON.parse(.qoder-plugin/plugin.json)` | 通过 |
+| hooks 配置 | `JSON.parse(hooks/hooks.json)` | 通过 |
+| 技能 frontmatter | 检查 `name` 与目录一致、含 `description` | 通过 |
+| 泄露扫描 | `grep -rniE 'api[_-]?key\|token\|secret\|bearer'` | 无命中 |
+| ZIP 根结构 | 解包后根目录含 `.qoder-plugin/plugin.json` | 通过 |
+| 排除项 | 无 `.DS_Store`、`__MACOSX`、本地缓存 | 通过 |
+
+## 功能自测
+
+| 场景 | 方法 | 结果 |
+|---|---|---|
+| SessionStart 正常路径 | 模拟 stdin 调用 `ov-sessionstart.sh` | 输出合法 JSON；`rules_len` > 0 |
+| 用户名自动检测 | 不设 `OPENVIKING_USER`，从 `ov health -o json` 解析 | 得到 `result.user_id` |
+| 规则缺失降级 | 设置不存在的 `OPENVIKING_RULES_URI` | 输出静态提示 JSON，不报错 |
+| UserPromptSubmit 命中 | 用项目相关问题调用 `ov-recall.sh` | 召回 ≥1 条并注入 |
+| UserPromptSubmit 未命中 | 无关问题 / 乱码 | 无输出（不注入），exit 0 |
+| 阈值可配置 | `OPENVIKING_RECALL_THRESHOLD=0.9` 重跑命中用例 | 结果按新阈值过滤 |
+| 条数可配置 | `OPENVIKING_RECALL_LIMIT=2` | 最多 2 条 |
+| 日志隐私 | 检查日志内容 | 仅事件/结果数/耗时/是否注入，无 prompt 与记忆文本 |
+
+## 真机验证（0.1.0 同源实现）
+
+| 项 | 证据 |
+|---|---|
+| SessionStart 触发 | 日志 `sessionstart ... rules_len=3295 dur=1s` |
+| UserPromptSubmit 召回 | 日志 `recall ... results=5 dur=1s injected=yes`，会话中可见召回块 |
+
+## 已知限制
+
+- `${QODER_PLUGIN_ROOT}` 需 Qoder 支持插件根变量（实测支持）；
+- "恢复会话"场景下 SessionStart 注入块可能不直接显示（hook 已执行）；
+- 用户名解析依赖 `ov health -o json` 字段 `result.user_id`（0.5.x 实测）；解析失败时降级为静态提示；
+- 仅在 macOS + Qoder 桌面版（CN）实测；Linux 上 `ov` 路径需在 `PATH` 中。
