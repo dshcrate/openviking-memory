@@ -7,7 +7,7 @@
 - `hooks/hooks.json`：注册 `SessionStart`（启动注入）与 `UserPromptSubmit`（提问召回）两个 hook；
 - `hooks/scripts/ov-sessionstart.sh`：读取 OpenViking 规则文件并注入；
 - `hooks/scripts/ov-recall.sh`：调用 `ov find` 召回，按阈值过滤后注入；
-- `skills/openviking-memory/SKILL.md`：教模型如何召回与沉淀。
+- `skills/`：5 个技能——`openviking-memory`（召回与沉淀）、`openviking-skills`（技能查找/创建/共享）、`ov-experience-memory`（借鉴既往经验）、`openviking-rule-search`（按任务检索适用规则）、`ov-memory-doctor`（记忆问题排查）。
 
 ## 前置条件
 
@@ -61,5 +61,6 @@
 
 ## 变更记录
 
+- 0.2.1（2026-11-29）：补齐 4 个配套技能（openviking-skills、ov-experience-memory、openviking-rule-search、ov-memory-doctor），共 5 个技能；hook 行为与 0.2.0 相同。
 - 0.2.0（2026-11-29）：可发布整理——用户名自动检测，规则 URI / 阈值 / 条数 / 日志路径可配置，默认日志移至 `~/.openviking/logs/`，新增 LICENSE 与自测说明；行为与 0.1.0 一致。
 - 0.1.0：初始版本（SessionStart 注入 + UserPromptSubmit 召回 + 技能）。

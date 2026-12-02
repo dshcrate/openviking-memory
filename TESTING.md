@@ -1,4 +1,4 @@
-# 自测报告（0.2.0）
+# 自测报告（0.2.1）
 
 测试环境：macOS / Qoder 桌面版（CN）/ `ov` CLI 0.5.3 / OpenViking 服务 0.5.6；测试日期 2026-11-29。
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | 插件清单 | `JSON.parse(.qoder-plugin/plugin.json)` | 通过 |
 | hooks 配置 | `JSON.parse(hooks/hooks.json)` | 通过 |
-| 技能 frontmatter | 检查 `name` 与目录一致、含 `description` | 通过 |
+| 技能 frontmatter（5 个） | 逐个检查 name 与目录一致、含 description | 通过 |
 | 泄露扫描 | `grep -rniE 'api[_-]?key\|token\|secret\|bearer'` | 无命中 |
 | ZIP 根结构 | 解包后根目录含 `.qoder-plugin/plugin.json` | 通过 |
 | 排除项 | 无 `.DS_Store`、`__MACOSX`、本地缓存 | 通过 |
@@ -39,3 +39,4 @@
 - "恢复会话"场景下 SessionStart 注入块可能不直接显示（hook 已执行）；
 - 用户名解析依赖 `ov health -o json` 字段 `result.user_id`（0.5.x 实测）；解析失败时降级为静态提示；
 - 仅在 macOS + Qoder 桌面版（CN）实测；Linux 上 `ov` 路径需在 `PATH` 中。
+- 0.2.1 新增的 4 个技能为纯文本工作流说明，无运行时脚本；hooks 行为与 0.2.0 一致（已测）。
