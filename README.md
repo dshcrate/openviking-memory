@@ -63,7 +63,7 @@
 ## 关于
 
 - 版本：0.2.1
-- 许可：MIT，协议全文见 https://github.com/dshcrate/openviking-memory/blob/main/LICENSE
+- 许可：MIT（见 `LICENSE`）
 - 源码：https://github.com/dshcrate/openviking-memory
 
 ## 变更记录
