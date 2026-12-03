@@ -56,7 +56,7 @@
 ## 发布信息
 
 - 版本：0.2.0
-- 许可：MIT（见 `LICENSE`）
+- 许可：MIT（见下方主页）
 - 源码地址：https://github.com/dshcrate/openviking-memory
 
 ## 变更记录
