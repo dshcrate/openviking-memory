@@ -1,7 +1,7 @@
 {
   "name": "openviking-memory-qoder",
   "displayName": "OpenViking 记忆",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "在会话启动与每次提问前自动从 OpenViking 注入规则并召回相关记忆，附带记忆读写工作流技能。",
   "author": { "name": "yanglinlin" },
   "keywords": ["qoder-plugin", "memory", "openviking", "context", "recall"]
