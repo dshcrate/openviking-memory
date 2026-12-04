@@ -32,7 +32,7 @@
 3. **配置并验证**：运行 `ov config` 选择托管/自建并填入 Key；`ov health` 显示「已连接」即成功；
 4. **可选（推荐）**：在 设置 → MCP 添加 `openviking`（地址 `<服务地址>/mcp`，Header `Authorization: Bearer <Key>`），让 Agent 能主动检索与保存。
 
-完整步骤（含 MCP 配置、生效验证与排障）主页：https://github.com/dshcrate/openviking-memory
+完整步骤（含 MCP 配置、生效验证与排障）文档：https://github.com/dshcrate/openviking-memory/blob/main/docs/FIRST-INSTALL.md
 
 ## 配置（环境变量，均可选）
 
